@@ -1,29 +1,29 @@
 /* ===================================================
-   app.js – Itaipava site
+   app.js – Marido de Aluguel Itaipava
+   - Rastreamento de cliques no WhatsApp (gtag)
    - Contador de visitas (localStorage)
-   - Rastreamento de eventos via Google Analytics (gtag)
-   - Utilidade geral
+   - Formulário de contato
    =================================================== */
 
 // ── Ano no rodapé ──────────────────────────────────
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// ── Rastreia cliques no WhatsApp ───────────────────
+function trackWhatsApp(origem) {
+  if (typeof gtag === 'function') {
+    gtag('event', 'whatsapp_click', {
+      event_category: 'Contato',
+      event_label: 'WhatsApp – ' + origem
+    });
+  }
+}
+
 // ── Contador de visitas (localStorage) ────────────
-// Guarda um contador local; em produção substitua por
-// uma API real (ex.: Supabase, Firebase, Plausible, etc.)
 (function initVisitCounter() {
-  const KEY = 'itaipava_visits';
+  const KEY = 'marido_itaipava_visits';
   let count = parseInt(localStorage.getItem(KEY) || '0', 10) + 1;
   localStorage.setItem(KEY, count);
 
-  // Formata com separador de milhar
-  const formatted = count.toLocaleString('pt-BR');
-  const el1 = document.getElementById('visitCount');
-  const el2 = document.getElementById('footerCount');
-  if (el1) el1.textContent = formatted;
-  if (el2) el2.textContent = formatted;
-
-  // Envia evento para o Google Analytics
   if (typeof gtag === 'function') {
     gtag('event', 'page_view_local', {
       event_category: 'Visitas',
@@ -33,54 +33,42 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
 })();
 
-// ── Rastreamento de cliques nos links da nav ───────
-document.querySelectorAll('nav a').forEach(function(link) {
-  link.addEventListener('click', function() {
-    if (typeof gtag === 'function') {
-      gtag('event', 'nav_click', {
-        event_category: 'Navegação',
-        event_label: link.textContent.trim()
-      });
-    }
-  });
-});
-
 // ── Formulário de contato ──────────────────────────
 function handleFormSubmit(event) {
   event.preventDefault();
   const form = event.target;
   const nome = form.nome.value.trim();
+  const servico = form.servico.value || 'não informado';
   const msgEl = document.getElementById('formMsg');
 
-  // Rastreia envio de formulário no GA
   if (typeof gtag === 'function') {
     gtag('event', 'form_submit', {
-      event_category: 'Contato',
-      event_label: 'Formulário de contato'
+      event_category: 'Lead',
+      event_label: 'Formulário – ' + servico
     });
   }
 
-  msgEl.textContent = 'Obrigado, ' + nome + '! Sua mensagem foi recebida.';
+  msgEl.textContent = 'Obrigado, ' + nome + '! Em breve entro em contato pelo WhatsApp.';
   form.reset();
 }
 
-// ── Rastreamento de rolagem (scroll depth) ─────────
+// ── Rastreamento de scroll depth ───────────────────
 (function trackScrollDepth() {
   const milestones = [25, 50, 75, 100];
   const reached = new Set();
 
-  window.addEventListener('scroll', function() {
-    const scrolled = Math.round(
-      (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100
-    );
+  window.addEventListener('scroll', function () {
+    const total = document.body.scrollHeight - window.innerHeight;
+    if (total <= 0) return;
+    const pct = Math.round((window.scrollY / total) * 100);
 
-    milestones.forEach(function(pct) {
-      if (scrolled >= pct && !reached.has(pct)) {
-        reached.add(pct);
+    milestones.forEach(function (m) {
+      if (pct >= m && !reached.has(m)) {
+        reached.add(m);
         if (typeof gtag === 'function') {
           gtag('event', 'scroll_depth', {
             event_category: 'Engajamento',
-            event_label: pct + '%'
+            event_label: m + '%'
           });
         }
       }
