@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bem-vindo a Itaipava – conheça a charmosa cidade serrana de Petrópolis, RJ." />
+  <title>Itaipava – Sua Cidade na Serra</title>
+
+  <!-- Google Analytics (substitua G-XXXXXXXXXX pelo seu ID real) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <h1>&#127968; Itaipava</h1>
+      <p class="tagline">Natureza, charme e vida serrana em Petrópolis – RJ</p>
+    </div>
+  </header>
+
+  <!-- CONTADOR DE VISITAS -->
+  <div class="visit-banner" id="visitBanner">
+    &#128065; Você é o visitante <strong id="visitCount">...</strong> deste site!
+  </div>
+
+  <!-- NAVEGAÇÃO -->
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#atrações">Atrações</a>
+    <a href="#gastronomia">Gastronomia</a>
+    <a href="#como-chegar">Como Chegar</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section">
+      <h2>Sobre Itaipava</h2>
+      <p>
+        Itaipava é um distrito de <strong>Petrópolis</strong>, localizado na Região Serrana
+        do Estado do Rio de Janeiro. Com clima ameno durante todo o ano, paisagens exuberantes
+        e uma atmosfera tranquila, é o destino perfeito para quem busca descanso, natureza
+        e gastronomia de qualidade.
+      </p>
+      <p>
+        A menos de 90 km do Rio de Janeiro, o distrito atrai moradores e turistas que desejam
+        fugir do agito da cidade grande sem abrir mão do conforto e da boa infraestrutura.
+      </p>
+    </section>
+
+    <!-- ATRAÇÕES -->
+    <section id="atrações" class="section alt">
+      <h2>Principais Atrações</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="icon">&#127807;</span>
+          <h3>Vale das Videiras</h3>
+          <p>Rota de vinhos e cachaças artesanais em meio à Serra da Mantiqueira.</p>
+        </div>
+        <div class="card">
+          <span class="icon">&#127754;</span>
+          <h3>Cachoeiras</h3>
+          <p>Trilhas e quedas d'água cristalinas para banho e aventura na natureza.</p>
+        </div>
+        <div class="card">
+          <span class="icon">&#127981;</span>
+          <h3>Feiras e Outlets</h3>
+          <p>Compras e artesanato local em feiras a céu aberto durante o fim de semana.</p>
+        </div>
+        <div class="card">
+          <span class="icon">&#127968;</span>
+          <h3>Pousadas Charmosas</h3>
+          <p>Hospedagem aconchegante com café da manhã colonial e vistas de tirar o fôlego.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GASTRONOMIA -->
+    <section id="gastronomia" class="section">
+      <h2>Gastronomia</h2>
+      <p>
+        Itaipava é famosa pela sua rica cena gastronômica. Restaurantes de culinária
+        internacional, cervejarias artesanais, confeitarias e o clássico café colonial
+        fazem parte do roteiro obrigatório de qualquer visitante.
+      </p>
+      <ul class="list">
+        <li>&#9749; Café colonial com queijos e geleias artesanais</li>
+        <li>&#127866; Cervejarias e bares temáticos</li>
+        <li>&#127829; Chocolaterias e confeitarias</li>
+        <li>&#127859; Restaurantes de cozinha mineira e serrana</li>
+      </ul>
+    </section>
+
+    <!-- COMO CHEGAR -->
+    <section id="como-chegar" class="section alt">
+      <h2>Como Chegar</h2>
+      <div class="como-chegar-grid">
+        <div>
+          <h3>&#128664; De Carro</h3>
+          <p>Via BR-040 saindo do Rio de Janeiro. Aproximadamente 1h30 de viagem pela Serrana.</p>
+        </div>
+        <div>
+          <h3>&#128652; De Ônibus</h3>
+          <p>Linhas regulares saem da Rodoviária Novo Rio com destino a Petrópolis / Itaipava.</p>
+        </div>
+        <div>
+          <h3>&#128205; Endereço de referência</h3>
+          <p>Itaipava, Petrópolis – RJ, 25740-000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section">
+      <h2>Contato</h2>
+      <p>Tem alguma dúvida ou sugestão? Entre em contato:</p>
+      <form id="contactForm" onsubmit="handleFormSubmit(event)">
+        <input type="text" name="nome" placeholder="Seu nome" required />
+        <input type="email" name="email" placeholder="Seu e-mail" required />
+        <textarea name="mensagem" rows="4" placeholder="Sua mensagem..." required></textarea>
+        <button type="submit">Enviar mensagem</button>
+      </form>
+      <p id="formMsg" class="form-msg"></p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; <span id="year"></span> Meu Site Itaipava. Feito com &#10084; na Serra.</p>
+    <p class="footer-stats">
+      Total de visitas registradas: <strong id="footerCount">–</strong>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
